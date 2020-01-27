@@ -226,7 +226,7 @@
                     return Response<User>.CreateResponse(false, "Invalid User", null);
                 }
 
-                return Response<User>.CreateResponse(true, "Successfully uploaded.", ExistingUser);
+                return Response<User>.CreateResponse(true, "Successfully loaded.", ExistingUser);
             }
             catch (Exception e)
             {
