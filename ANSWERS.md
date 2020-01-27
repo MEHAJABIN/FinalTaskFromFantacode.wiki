@@ -208,20 +208,21 @@
 
        
     
-### 8.  [HttpGet("GetById")]
-        public async Task<Response<User>> GetById([FromQuery]long? id)
+### 8.  an HTTP GET API for to retrieve score by user. 
 
-        {
+          [HttpGet("GetById")]
+          public async Task<Response<User>> GetById([FromQuery]long? id)
+          {
             if (id == null)
             {
-                return Response<User>.CreateResponse(false, "Please provide valid User Id.", null);
+               return Response<User>.CreateResponse(false, "Please provide valid User Id.", null);
             }
-
             try
             {
                 var ExistingUser = await _userService.GetById(id.GetValueOrDefault());
                 if (ExistingUser == null)
                 {
+
                     return Response<User>.CreateResponse(false, "Invalid User", null);
                 }
 
@@ -241,3 +242,11 @@
 
 
 
+
+
+
+
+        
+      
+              
+          
